@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="knowledge-base-header">
+    <h1>База знаний</h1>
+    <a href="{% url 'article_create' %}" class="button">+ Создать статью</a>
+</div>
+
+{% for article in articles %}
+<div class="article {% if not article.is_published %}unpublished{% endif %}">
+    <h2>
+        <a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a>
+    </h2>
+    <p class="meta">
+        Автор: <a href="{% url 'user_detail' article.author.pk %}">{{ article.author.username }}</a> |
+        Дата: {{ article.created_at|date:"d.m.Y H:i" }}
+        {% if not article.is_published %} | <span class="status">Не опубликовано</span>{% endif %}
+    </p>
+    <p>{{ article.content|truncatewords:30|linebreaks }}</p>
+
+    <div class="article-actions">
+        {% if article.author == request.user %}
+        <form action="{% url 'article_toggle_publish' article.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="button small">
+                {% if article.is_published %}Снять с публикации{% else %}Опубликовать{% endif %}
+            </button>
+        </form>
+        <a href="{% url 'article_edit' article.pk %}" class="button small">Редактировать</a>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<p>Пока нет статей. Будьте первым!</p>
+{% endfor %}
+{% endblock %}

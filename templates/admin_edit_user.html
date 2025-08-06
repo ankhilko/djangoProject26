@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit User {{ edited_user.username }}{% endblock %}
+
+{% block content %}
+    <h1>Edit User: {{ edited_user.username }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="button">Save Changes</button>
+        <a href="{% url 'user_detail' edited_user.pk %}" class="button">Cancel</a>
+        <a href="{% url 'index' %}" class="button">Back to list</a>
+    </form>
+{% endblock %}

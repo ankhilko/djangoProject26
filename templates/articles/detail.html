@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<article class="article-detail">
+    <h1>{{ article.title }}</h1>
+    
+    <div class="meta">
+        <span>Автор: <a href="{% url 'user_detail' article.author.pk %}">{{ article.author.username }}</a></span>
+        <span>Дата: {{ article.created_at|date:"d.m.Y H:i" }}</span>
+        {% if not article.is_published %}<span class="status">Не опубликовано</span>{% endif %}
+    </div>
+    
+    <div class="content">
+        {{ article.content|linebreaks }}
+    </div>
+    
+    {% if article.author == request.user %}
+    <div class="actions">
+        <form action="{% url 'article_toggle_publish' article.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="button">
+                {% if article.is_published %}Снять с публикации{% else %}Опубликовать{% endif %}
+            </button>
+        </form>
+        <a href="{% url 'article_edit' article.pk %}" class="button">Редактировать</a>
+    </div>
+    {% endif %}
+    
+    <a href="{% url 'article_list' %}" class="button">Назад к списку</a>
+</article>
+{% endblock %}

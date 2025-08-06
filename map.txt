@@ -1,0 +1,39 @@
+djangoProject26/
+├── djangoProject26/
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── userzzz/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
+├── templates/
+│   ├── articles/
+│   │   ├── detail.html
+│   │   ├── form.html
+│   │   └── list.html
+│   ├── 401.html
+│   ├── 403.html
+│   ├── admin_edit_user.html
+│   ├── base.html
+│   ├── change_password.html
+│   ├── delete_account.html
+│   ├── edit_profile.html
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   └── userdetail.html
+├── static/
+│   └── css/
+│       └── style.css
+├── db.sqlite3
+├── map.txt
+├── manage.py
+├── requirements.txt
+└── README.md
