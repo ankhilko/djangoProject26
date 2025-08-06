@@ -5,6 +5,9 @@ from django.utils import timezone
 
 class CustomUser(AbstractUser):
     email = models.EmailField(unique=True)
+    first_name = models.CharField(max_length=200, verbose_name="Имя")
+    middle_name = models.CharField(max_length=200, verbose_name="Отчество")
+    last_name = models.CharField(max_length=200, verbose_name="Фамилия")
     is_active = models.BooleanField(default=True)
     can_view_profiles = models.BooleanField(
         default=True,

@@ -6,6 +6,7 @@
     <h1>{{ user_detail.username }}'s Profile</h1>
     <p>Email: {{ user_detail.email }}</p>
     <p>First Name: {{ user_detail.first_name }}</p>
+    <p>First Name: {{ user_detail.middle_name }}</p>
     <p>Last Name: {{ user_detail.last_name }}</p>
     <p>Status: {% if user_detail.is_active %}Active{% else %}Inactive{% endif %}</p>
     <p>Can view profiles: {% if user_detail.can_view_profiles %}Yes{% else %}No{% endif %}</p>

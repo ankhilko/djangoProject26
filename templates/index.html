@@ -6,7 +6,19 @@
     <h1>User List</h1>
     <ul>
         {% for user in users %}
-            <li><a href="{% url 'user_detail' user.pk %}">{{ user.username }}</a></li>
+            <li><a href="{% url 'user_detail' user.pk %}">{{ user.username }} / {{ user.email }}
+                {% if user.first_name or user.middle_name or user.last_name %}
+                    /
+                    {% if user.first_name %}
+                        {{ user.first_name }}
+                    {% endif %}
+                    {% if user.middle_name %}
+                        {{ user.middle_name }}
+                    {% endif %}
+                    {% if user.last_name %}
+                        {{ user.last_name }}
+                    {% endif %}
+                {% endif %}</a></li>
         {% endfor %}
     </ul>
 {% endblock %}

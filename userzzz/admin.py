@@ -11,7 +11,7 @@ class CustomUserAdmin(UserAdmin):
     list_filter = ('is_active', 'can_view_profiles')
     fieldsets = (
         (None, {'fields': ('username', 'password')}),
-        ('Personal info', {'fields': ('first_name', 'last_name', 'email')}),
+        ('Personal info', {'fields': ('first_name', 'middle_name', 'last_name', 'email')}),
         ('Permissions', {
             'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions', 'can_view_profiles'),
         }),
