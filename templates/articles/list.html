@@ -12,11 +12,11 @@
         <a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a>
     </h2>
     <p class="meta">
-        Автор: <a href="{% url 'user_detail' article.author.pk %}">{{ article.author.username }}</a> |
+        Автор: <a href="{% url 'user_detail' article.author.pk %}">{{ article.author.username }} ({{ article.author.email }})</a> |
         Дата: {{ article.created_at|date:"d.m.Y H:i" }}
         {% if not article.is_published %} | <span class="status">Не опубликовано</span>{% endif %}
     </p>
-    <p>{{ article.content|truncatewords:30|linebreaks }}</p>
+    <p>{{ article.content|truncatewords:5 }}</p>
 
     <div class="article-actions">
         {% if article.author == request.user %}

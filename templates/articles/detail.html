@@ -5,7 +5,7 @@
     <h1>{{ article.title }}</h1>
     
     <div class="meta">
-        <span>Автор: <a href="{% url 'user_detail' article.author.pk %}">{{ article.author.username }}</a></span>
+        <span>Автор: <a href="{% url 'user_detail' article.author.pk %}">{{ article.author.username }} ({{ article.author.email }})</a></span>
         <span>Дата: {{ article.created_at|date:"d.m.Y H:i" }}</span>
         {% if not article.is_published %}<span class="status">Не опубликовано</span>{% endif %}
     </div>
